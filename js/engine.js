@@ -79,10 +79,6 @@
     return this.previousState !== null;
   };
 
-  // Slide a row of tiles toward index 0, tracking positions.
-  // tiles: array of {value, origIndex} for non-zero cells in slide order.
-  // Returns {result, score, mergedIndices, tileMap} where tileMap maps
-  // output index -> [{origIndex, value}] (array because merges combine two).
   GameEngine.prototype.slideRow = function (row) {
     var filtered = [];
     var i;
@@ -109,12 +105,7 @@
     return { result: filtered, score: score };
   };
 
-  // Enhanced slideRow that also tracks tile origins for movement/merge info.
-  // Input: array of {value, origPos} where origPos is the original grid coordinate.
-  // Returns: {result: values[], score, movements: [], merges: []}
-  // origPos is {row, col} in the original grid.
   GameEngine.prototype.slideRowTracked = function (tiles, size) {
-    // tiles is [{value, row, col}] in slide order (non-zero only)
     var movements = [];
     var merges = [];
     var result = [];
