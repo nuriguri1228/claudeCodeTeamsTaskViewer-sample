@@ -35,6 +35,12 @@ body {
   margin-bottom: 16px;
 }
 
+.score-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
 .title {
   font-size: 3rem;
   font-weight: 900;
@@ -67,12 +73,71 @@ body {
   color: #f9f6f2;
 }
 
+/* === Best Score Box === */
+.best-score-box {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 8px 20px;
+  text-align: center;
+  min-width: 100px;
+  border: 2px solid #edc22e;
+  position: relative;
+}
+
+.best-score-box .label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #edc22e;
+}
+
+.best-score-box .value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #edc22e;
+}
+
+/* === Score Popup === */
+.score-popup {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e94560;
+  pointer-events: none;
+  animation: score-float 0.8s ease forwards;
+  z-index: 50;
+}
+
+@keyframes score-float {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+/* === Button Row === */
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
 /* === New Game Button === */
 .new-game-btn {
   display: block;
   width: 100%;
+  flex: 1;
   padding: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   background: #e94560;
   color: #f9f6f2;
   font-size: 1rem;
@@ -91,6 +156,35 @@ body {
 
 .new-game-btn:active {
   transform: scale(0.97);
+}
+
+/* === Undo Button === */
+.undo-btn {
+  display: block;
+  padding: 12px 20px;
+  background: #16213e;
+  color: #f9f6f2;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 2px solid #e94560;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.undo-btn:hover {
+  background: #1c2a4a;
+}
+
+.undo-btn:active {
+  transform: scale(0.97);
+}
+
+.undo-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 /* === Game Board === */
@@ -123,15 +217,12 @@ body {
   position: absolute;
   inset: 0;
   padding: 12px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 12px;
   pointer-events: none;
 }
 
 /* === Tiles === */
 .tile {
+  position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -140,6 +231,7 @@ body {
   font-weight: 700;
   z-index: 10;
   pointer-events: auto;
+  transition: top 0.15s ease, left 0.15s ease;
 }
 
 /* Tile value colors */
@@ -234,6 +326,40 @@ body {
   z-index: 20;
 }
 
+/* === Confetti Animation === */
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(400px) rotate(720deg) scale(0.3);
+  }
+}
+
+@keyframes confetti-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(15px);
+  }
+  75% {
+    transform: translateX(-15px);
+  }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 200;
+  animation: confetti-fall 2s ease forwards, confetti-shake 0.5s ease-in-out infinite;
+}
+
 /* === Overlays (dynamically created) === */
 .game-overlay {
   position: absolute;
@@ -323,12 +449,14 @@ body {
     font-size: 2.2rem;
   }
 
-  .score-box {
+  .score-box,
+  .best-score-box {
     padding: 6px 14px;
     min-width: 80px;
   }
 
-  .score-box .value {
+  .score-box .value,
+  .best-score-box .value {
     font-size: 1.2rem;
   }
 
@@ -361,6 +489,11 @@ body {
 
   .new-game-btn {
     padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .undo-btn {
+    padding: 10px 14px;
     font-size: 0.9rem;
   }
 

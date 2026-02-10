@@ -33,8 +33,38 @@
     "In Progress": "47fc9ee4",
     "Done": "98236657"
   },
-  "ownerOptions": {},
+  "ownerOptions": {
+    "(unassigned)": "dd7568cd"
+  },
   "labels": {},
-  "items": [],
-  "lastSyncAt": "2026-02-10T14:53:32.611Z"
+  "items": [
+    {
+      "taskId": "1",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1ltzglMCcM",
+      "contentId": "I_kwDORMOva87pw9pS",
+      "issueNodeId": "I_kwDORMOva87pw9pS",
+      "issueNumber": 221,
+      "lastHash": "f7ff3c3423d161c58b164c45af922cb95c3506291d212073f1059c3a964ab873",
+      "lastSyncedAt": "2026-02-10T14:53:47.464Z"
+    },
+    {
+      "taskId": "2",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1ltzglMCbw",
+      "contentId": "I_kwDORMOva87pw9pV",
+      "issueNodeId": "I_kwDORMOva87pw9pV",
+      "issueNumber": 222,
+      "lastHash": "e73fb4a3a46e09141a875414af8ec121908b3bc01cfd00db30841179df6e6035",
+      "lastSyncedAt": "2026-02-10T14:53:47.977Z"
+    }
+  ],
+  "lastSyncAt": "2026-02-10T14:54:40.445Z",
+  "summaryIssues": {
+    "game-1024": {
+      "issueNodeId": "I_kwDORMOva87pw-Cw",
+      "issueNumber": 223,
+      "githubItemId": "PVTI_lAHODFNjSs4BO1ltzglMCiU"
+    }
+  }
 }
