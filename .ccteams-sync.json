@@ -1,0 +1,40 @@
+{
+  "project": {
+    "id": "PVT_kwHODFNjSs4BO1YP",
+    "number": 18,
+    "url": "https://github.com/users/nuriguri1228/projects/18",
+    "title": "ccteams: game-1024, game-engine",
+    "owner": "nuriguri1228"
+  },
+  "repository": {
+    "id": "R_kgDORMOvaw",
+    "owner": "nuriguri1228",
+    "name": "claudeCodeTeamsTaskViewer-sample"
+  },
+  "fields": {
+    "Team Name": "PVTF_lAHODFNjSs4BO1YPzg9a2sA",
+    "Agent (Owner)": "PVTSSF_lAHODFNjSs4BO1YPzg9a2sE",
+    "Task ID": "PVTF_lAHODFNjSs4BO1YPzg9a2sI",
+    "Blocked By": "PVTF_lAHODFNjSs4BO1YPzg9a2sM",
+    "Active Form": "PVTF_lAHODFNjSs4BO1YPzg9a2s4",
+    "Status": "PVTSSF_lAHODFNjSs4BO1YPzg9a2rg",
+    "Title": "PVTF_lAHODFNjSs4BO1YPzg9a2rY",
+    "Assignees": "PVTF_lAHODFNjSs4BO1YPzg9a2rc",
+    "Labels": "PVTF_lAHODFNjSs4BO1YPzg9a2rk",
+    "Linked pull requests": "PVTF_lAHODFNjSs4BO1YPzg9a2ro",
+    "Milestone": "PVTF_lAHODFNjSs4BO1YPzg9a2rs",
+    "Repository": "PVTF_lAHODFNjSs4BO1YPzg9a2rw",
+    "Reviewers": "PVTF_lAHODFNjSs4BO1YPzg9a2r0",
+    "Parent issue": "PVTF_lAHODFNjSs4BO1YPzg9a2r4",
+    "Sub-issues progress": "PVTF_lAHODFNjSs4BO1YPzg9a2r8"
+  },
+  "statusOptions": {
+    "Todo": "f75ad846",
+    "In Progress": "47fc9ee4",
+    "Done": "98236657"
+  },
+  "ownerOptions": {},
+  "labels": {},
+  "items": [],
+  "lastSyncAt": "2026-02-10T14:21:16.568Z"
+}

@@ -1,0 +1,394 @@
+/* === Base Styles === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1a1a2e;
+  color: #f9f6f2;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* === Game Container === */
+.game-container {
+  max-width: 500px;
+  width: 100%;
+  padding: 20px;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #e94560;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.score-box {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 8px 20px;
+  text-align: center;
+  min-width: 100px;
+}
+
+.score-box .label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a0a0b8;
+}
+
+.score-box .value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f9f6f2;
+}
+
+/* === New Game Button === */
+.new-game-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #e94560;
+  color: #f9f6f2;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.new-game-btn:hover {
+  background: #d63a54;
+}
+
+.new-game-btn:active {
+  transform: scale(0.97);
+}
+
+/* === Game Board === */
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
+  background: #16213e;
+  border-radius: 12px;
+  padding: 12px;
+  aspect-ratio: 1 / 1;
+}
+
+/* === Background Cells === */
+.cell {
+  background: #0f3460;
+  border-radius: 8px;
+}
+
+/* === Tiles === */
+.tile {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  font-size: 2rem;
+  font-weight: 700;
+  transition: top 0.12s ease, left 0.12s ease;
+  z-index: 10;
+}
+
+/* Tile value colors */
+.tile-2 {
+  background: #eee4da;
+  color: #776e65;
+}
+
+.tile-4 {
+  background: #ede0c8;
+  color: #776e65;
+}
+
+.tile-8 {
+  background: #f2b179;
+  color: #f9f6f2;
+}
+
+.tile-16 {
+  background: #f59563;
+  color: #f9f6f2;
+}
+
+.tile-32 {
+  background: #f67c5f;
+  color: #f9f6f2;
+}
+
+.tile-64 {
+  background: #f65e3b;
+  color: #f9f6f2;
+}
+
+.tile-128 {
+  background: #edcf72;
+  color: #f9f6f2;
+  font-size: 1.75rem;
+}
+
+.tile-256 {
+  background: #edcc61;
+  color: #f9f6f2;
+  font-size: 1.75rem;
+}
+
+.tile-512 {
+  background: #edc850;
+  color: #f9f6f2;
+  font-size: 1.75rem;
+}
+
+.tile-1024 {
+  background: #edc22e;
+  color: #f9f6f2;
+  font-size: 1.4rem;
+  box-shadow: 0 0 20px 6px rgba(237, 194, 46, 0.5);
+}
+
+/* === Animations === */
+@keyframes tile-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tile-new {
+  animation: tile-pop 0.2s ease forwards;
+}
+
+.tile-merged {
+  animation: tile-merge 0.2s ease;
+  z-index: 20;
+}
+
+/* === Overlays === */
+.game-over-overlay,
+.win-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.game-over-overlay.active,
+.win-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.game-over-overlay {
+  background: rgba(26, 26, 46, 0.85);
+}
+
+.win-overlay {
+  background: rgba(237, 194, 46, 0.2);
+  backdrop-filter: blur(3px);
+}
+
+.game-over-overlay .overlay-text,
+.win-overlay .overlay-text {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.game-over-overlay .overlay-text {
+  color: #e94560;
+}
+
+.win-overlay .overlay-text {
+  color: #edc22e;
+  text-shadow: 0 0 20px rgba(237, 194, 46, 0.6);
+}
+
+.overlay-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.overlay-btn {
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.overlay-btn:active {
+  transform: scale(0.95);
+}
+
+.overlay-btn-primary {
+  background: #e94560;
+  color: #f9f6f2;
+}
+
+.overlay-btn-primary:hover {
+  background: #d63a54;
+}
+
+.overlay-btn-secondary {
+  background: #16213e;
+  color: #f9f6f2;
+  border: 2px solid #e94560;
+}
+
+.overlay-btn-secondary:hover {
+  background: #1c2a4a;
+}
+
+/* === Controls Info === */
+.controls-info {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6a6a8a;
+  line-height: 1.6;
+}
+
+/* === Responsive === */
+@media (max-width: 520px) {
+  .game-container {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .score-box {
+    padding: 6px 14px;
+    min-width: 80px;
+  }
+
+  .score-box .value {
+    font-size: 1.2rem;
+  }
+
+  .board {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .tile {
+    font-size: 1.6rem;
+  }
+
+  .tile-128,
+  .tile-256,
+  .tile-512 {
+    font-size: 1.35rem;
+  }
+
+  .tile-1024 {
+    font-size: 1.1rem;
+  }
+
+  .new-game-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .game-over-overlay .overlay-text,
+  .win-overlay .overlay-text {
+    font-size: 1.8rem;
+  }
+
+  .overlay-btn {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .board {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .tile {
+    font-size: 1.3rem;
+  }
+
+  .tile-128,
+  .tile-256,
+  .tile-512 {
+    font-size: 1.1rem;
+  }
+
+  .tile-1024 {
+    font-size: 0.95rem;
+  }
+}
