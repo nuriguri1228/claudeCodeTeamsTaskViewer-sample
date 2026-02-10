@@ -1,6 +1,7 @@
 class GameRenderer {
   constructor(boardElement, scoreElement) {
     this.board = boardElement;
+    this.tileContainer = boardElement.querySelector('.tile-container');
     this.score = scoreElement;
   }
 
@@ -26,7 +27,7 @@ class GameRenderer {
           tile.classList.add('tile-merged');
         }
 
-        this.board.appendChild(tile);
+        this.tileContainer.appendChild(tile);
       }
     }
   }
@@ -41,8 +42,7 @@ class GameRenderer {
   }
 
   clearTiles() {
-    const tiles = this.board.querySelectorAll('.tile');
-    tiles.forEach(tile => tile.remove());
+    this.tileContainer.innerHTML = '';
   }
 
   updateScore(score) {
@@ -76,6 +76,10 @@ class GameRenderer {
     const message = document.createElement('p');
     message.textContent = 'You Win!';
 
+    const btnContainer = document.createElement('div');
+    btnContainer.style.display = 'flex';
+    btnContainer.style.gap = '12px';
+
     const continueBtn = document.createElement('button');
     continueBtn.textContent = 'Continue';
     continueBtn.addEventListener('click', () => {
@@ -84,13 +88,15 @@ class GameRenderer {
 
     const newGameBtn = document.createElement('button');
     newGameBtn.textContent = 'New Game';
+    newGameBtn.classList.add('btn-secondary');
     newGameBtn.addEventListener('click', () => {
       this.board.dispatchEvent(new CustomEvent('restart-game', { bubbles: true }));
     });
 
+    btnContainer.appendChild(continueBtn);
+    btnContainer.appendChild(newGameBtn);
     overlay.appendChild(message);
-    overlay.appendChild(continueBtn);
-    overlay.appendChild(newGameBtn);
+    overlay.appendChild(btnContainer);
     this.board.appendChild(overlay);
   }
 

@@ -96,14 +96,20 @@ body {
 /* === Game Board === */
 .board {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 12px;
   background: #16213e;
   border-radius: 12px;
   padding: 12px;
   aspect-ratio: 1 / 1;
+}
+
+/* === Background Grid === */
+.grid-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  height: 100%;
 }
 
 /* === Background Cells === */
@@ -112,17 +118,28 @@ body {
   border-radius: 8px;
 }
 
+/* === Tile Container (overlay grid) === */
+.tile-container {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
+  pointer-events: none;
+}
+
 /* === Tiles === */
 .tile {
-  position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 8px;
   font-size: 2rem;
   font-weight: 700;
-  transition: top 0.12s ease, left 0.12s ease;
   z-index: 10;
+  pointer-events: auto;
 }
 
 /* Tile value colors */
@@ -217,9 +234,8 @@ body {
   z-index: 20;
 }
 
-/* === Overlays === */
-.game-over-overlay,
-.win-overlay {
+/* === Overlays (dynamically created) === */
+.game-overlay {
   position: absolute;
   inset: 0;
   display: flex;
@@ -228,49 +244,35 @@ body {
   align-items: center;
   border-radius: 12px;
   z-index: 100;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-.game-over-overlay.active,
-.win-overlay.active {
-  opacity: 1;
+  background: rgba(26, 26, 46, 0.85);
+  animation: overlay-fade-in 0.3s ease forwards;
   pointer-events: auto;
 }
 
-.game-over-overlay {
-  background: rgba(26, 26, 46, 0.85);
-}
-
-.win-overlay {
+.game-overlay-win {
   background: rgba(237, 194, 46, 0.2);
   backdrop-filter: blur(3px);
 }
 
-.game-over-overlay .overlay-text,
-.win-overlay .overlay-text {
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.game-overlay p {
   font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 20px;
   text-align: center;
-}
-
-.game-over-overlay .overlay-text {
   color: #e94560;
 }
 
-.win-overlay .overlay-text {
+.game-overlay-win p {
   color: #edc22e;
   text-shadow: 0 0 20px rgba(237, 194, 46, 0.6);
 }
 
-.overlay-buttons {
-  display: flex;
-  gap: 12px;
-}
-
-.overlay-btn {
+.game-overlay button {
   padding: 10px 24px;
   font-size: 0.95rem;
   font-weight: 700;
@@ -280,28 +282,25 @@ body {
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: background 0.2s, transform 0.1s;
-}
-
-.overlay-btn:active {
-  transform: scale(0.95);
-}
-
-.overlay-btn-primary {
   background: #e94560;
   color: #f9f6f2;
+  margin: 4px;
 }
 
-.overlay-btn-primary:hover {
+.game-overlay button:hover {
   background: #d63a54;
 }
 
-.overlay-btn-secondary {
+.game-overlay button:active {
+  transform: scale(0.95);
+}
+
+.game-overlay button.btn-secondary {
   background: #16213e;
-  color: #f9f6f2;
   border: 2px solid #e94560;
 }
 
-.overlay-btn-secondary:hover {
+.game-overlay button.btn-secondary:hover {
   background: #1c2a4a;
 }
 
@@ -333,8 +332,16 @@ body {
     font-size: 1.2rem;
   }
 
-  .board {
+  .grid-cells,
+  .tile-container {
     gap: 8px;
+  }
+
+  .board {
+    padding: 8px;
+  }
+
+  .tile-container {
     padding: 8px;
   }
 
@@ -357,12 +364,11 @@ body {
     font-size: 0.9rem;
   }
 
-  .game-over-overlay .overlay-text,
-  .win-overlay .overlay-text {
+  .game-overlay p {
     font-size: 1.8rem;
   }
 
-  .overlay-btn {
+  .game-overlay button {
     padding: 8px 18px;
     font-size: 0.85rem;
   }
@@ -373,8 +379,16 @@ body {
     font-size: 1.8rem;
   }
 
-  .board {
+  .grid-cells,
+  .tile-container {
     gap: 6px;
+  }
+
+  .board {
+    padding: 6px;
+  }
+
+  .tile-container {
     padding: 6px;
   }
 
