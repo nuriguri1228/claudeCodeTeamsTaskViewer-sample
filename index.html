@@ -10,12 +10,21 @@
   <div class="game-container">
     <div class="header">
       <h1 class="title">1024</h1>
-      <div class="score-box">
-        <span class="label">Score</span>
-        <span class="value score-value">0</span>
+      <div class="score-container">
+        <div class="score-box">
+          <span class="label">Score</span>
+          <span class="value score-value">0</span>
+        </div>
+        <div class="best-score-box score-box">
+          <span class="label">Best</span>
+          <span class="value best-value">0</span>
+        </div>
       </div>
     </div>
-    <button class="new-game-btn">New Game</button>
+    <div class="button-row">
+      <button class="new-game-btn">New Game</button>
+      <button class="undo-btn">Undo</button>
+    </div>
     <div class="board">
       <div class="grid-cells">
         <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>

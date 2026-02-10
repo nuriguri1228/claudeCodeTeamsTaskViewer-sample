@@ -2,7 +2,9 @@ class GameController {
   constructor() {
     this.board = document.querySelector('.board');
     this.scoreElement = document.querySelector('.score-value');
+    this.bestScoreElement = document.querySelector('.best-value');
     this.newGameBtn = document.querySelector('.new-game-btn');
+    this.undoBtn = document.querySelector('.undo-btn');
 
     this.engine = new GameEngine();
     this.renderer = new GameRenderer(this.board, this.scoreElement);
@@ -10,6 +12,10 @@ class GameController {
     this.isGameOver = false;
     this.hasWon = false;
     this.keepPlaying = false;
+    this.canUndoMove = false;
+
+    this.bestScore = parseInt(localStorage.getItem('best-score-1024'), 10) || 0;
+    this.updateBestScore();
 
     this.setupEventListeners();
     this.init();
@@ -20,12 +26,23 @@ class GameController {
     this.isGameOver = false;
     this.hasWon = false;
     this.keepPlaying = false;
+    this.canUndoMove = false;
+    this.updateUndoButton();
     this.render();
   }
 
   setupEventListeners() {
     // Keyboard controls
     document.addEventListener('keydown', (e) => {
+      // Undo: Ctrl+Z or just 'z'
+      if (e.key === 'z' || e.key === 'Z') {
+        if (e.ctrlKey || e.metaKey || e.key === 'z') {
+          e.preventDefault();
+          this.handleUndo();
+          return;
+        }
+      }
+
       const keyMap = {
         ArrowUp: 'up',
         ArrowDown: 'down',
@@ -80,6 +97,11 @@ class GameController {
       this.init();
     });
 
+    // Undo button
+    this.undoBtn.addEventListener('click', () => {
+      this.handleUndo();
+    });
+
     // Custom events on the board
     this.board.addEventListener('restart-game', () => {
       this.init();
@@ -97,9 +119,16 @@ class GameController {
 
     const result = this.engine.move(direction);
     if (result.moved) {
+      this.canUndoMove = true;
+      this.updateUndoButton();
+
+      this.updateBestScoreFromCurrent();
+
       this.render({
         newTile: result.newTile,
         mergedTiles: result.mergedTiles,
+        movements: result.movements,
+        merges: result.merges,
       });
 
       if (this.engine.hasWon() && !this.hasWon && !this.keepPlaying) {
@@ -112,6 +141,42 @@ class GameController {
         this.renderer.showGameOver();
       }
     }
+  }
+
+  handleUndo() {
+    if (!this.canUndoMove || !this.engine.canUndo()) return;
+
+    const undone = this.engine.undo();
+    if (undone) {
+      this.canUndoMove = false;
+      this.isGameOver = false;
+      this.renderer.hideOverlay();
+      this.updateUndoButton();
+      this.render();
+    }
+  }
+
+  updateUndoButton() {
+    if (this.canUndoMove && this.engine.canUndo()) {
+      this.undoBtn.disabled = false;
+      this.undoBtn.classList.remove('disabled');
+    } else {
+      this.undoBtn.disabled = true;
+      this.undoBtn.classList.add('disabled');
+    }
+  }
+
+  updateBestScoreFromCurrent() {
+    const currentScore = this.engine.getScore();
+    if (currentScore > this.bestScore) {
+      this.bestScore = currentScore;
+      localStorage.setItem('best-score-1024', this.bestScore.toString());
+      this.updateBestScore();
+    }
+  }
+
+  updateBestScore() {
+    this.bestScoreElement.textContent = this.bestScore;
   }
 
   render(options = {}) {

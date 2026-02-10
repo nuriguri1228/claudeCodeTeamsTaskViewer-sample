@@ -49,8 +49,8 @@
       "contentId": "I_kwDORMOva87pw9pS",
       "issueNodeId": "I_kwDORMOva87pw9pS",
       "issueNumber": 221,
-      "lastHash": "e0d8b4522ace8f7ff8879683387b00161d44ff58b684a7ea20f9cf07a18e4b8a",
-      "lastSyncedAt": "2026-02-10T14:55:12.032Z",
+      "lastHash": "d514cf08c74079a96ed679f4ec5cc29f5c558bb8c06f24cdd9a862ef5549de9d",
+      "lastSyncedAt": "2026-02-10T14:56:13.060Z",
       "lastOwner": "engine-dev"
     },
     {
@@ -87,7 +87,7 @@
       "lastOwner": "renderer-dev"
     }
   ],
-  "lastSyncAt": "2026-02-10T14:55:56.973Z",
+  "lastSyncAt": "2026-02-10T14:56:26.922Z",
   "summaryIssues": {
     "game-1024": {
       "issueNodeId": "I_kwDORMOva87pw-Cw",
