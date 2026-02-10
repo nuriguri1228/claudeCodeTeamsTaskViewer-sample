@@ -55,6 +55,7 @@ body {
   padding: 8px 20px;
   text-align: center;
   min-width: 100px;
+  position: relative;
 }
 
 .score-box .label {

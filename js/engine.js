@@ -169,7 +169,7 @@
     var mergedScore = 0;
     var allMovements = [];
     var allMerges = [];
-    var r, c, tiles, slideResult, j;
+    var r, c, tiles, slideResult;
 
     if (direction === 'left') {
       for (r = 0; r < this.size; r++) {
@@ -180,17 +180,6 @@
           }
         }
         slideResult = this.slideRowTracked(tiles, this.size);
-        // Fill in destination coordinates (toRow, toCol) - sliding left means row stays, col = outIdx
-        for (j = 0; j < slideResult.movements.length; j++) {
-          slideResult.movements[j].toRow = r;
-        }
-        // Assign destination columns based on output position
-        var movIdx = 0;
-        var outPos = 0;
-        for (j = 0; j < slideResult.merges.length + (slideResult.movements.length - slideResult.merges.length * 2); j++) {
-          outPos = j;
-        }
-        // Simpler approach: walk through result and assign destinations
         this.assignDestinations(slideResult, 'left', r, 0);
         for (c = 0; c < this.size; c++) {
           if (this.grid[r][c] !== slideResult.result[c]) moved = true;
@@ -260,17 +249,8 @@
       }
     }
 
-    // If nothing moved, restore state (no undo needed for no-op)
+    // If nothing moved, discard saved state (no undo for no-op moves)
     if (!moved) {
-      this.previousState = this.previousState ? this.previousState : null;
-      // Restore since nothing happened
-      var saved = this.previousState;
-      if (saved) {
-        this.grid = saved.grid;
-        this.score = saved.score;
-        this.gameOver = saved.gameOver;
-        this.won = saved.won;
-      }
       this.previousState = null;
       return {
         moved: false,
@@ -299,6 +279,11 @@
       if (mv.fromRow !== mv.toRow || mv.fromCol !== mv.toCol) {
         filteredMovements.push(mv);
       }
+    }
+
+    // Clean up internal outIdx from merge objects
+    for (m = 0; m < allMerges.length; m++) {
+      delete allMerges[m].outIdx;
     }
 
     return {

@@ -34,7 +34,11 @@
     "Done": "98236657"
   },
   "ownerOptions": {
-    "(unassigned)": "dd7568cd"
+    "(unassigned)": "bc849661",
+    "engine-dev": "4849b0e1",
+    "style-dev": "02784bd9",
+    "renderer-dev": "330ff75d",
+    "controller-dev": "cbcd4673"
   },
   "labels": {},
   "items": [
@@ -45,8 +49,9 @@
       "contentId": "I_kwDORMOva87pw9pS",
       "issueNodeId": "I_kwDORMOva87pw9pS",
       "issueNumber": 221,
-      "lastHash": "f7ff3c3423d161c58b164c45af922cb95c3506291d212073f1059c3a964ab873",
-      "lastSyncedAt": "2026-02-10T14:53:47.464Z"
+      "lastHash": "e0d8b4522ace8f7ff8879683387b00161d44ff58b684a7ea20f9cf07a18e4b8a",
+      "lastSyncedAt": "2026-02-10T14:55:12.032Z",
+      "lastOwner": "engine-dev"
     },
     {
       "taskId": "2",
@@ -55,11 +60,34 @@
       "contentId": "I_kwDORMOva87pw9pV",
       "issueNodeId": "I_kwDORMOva87pw9pV",
       "issueNumber": 222,
-      "lastHash": "e73fb4a3a46e09141a875414af8ec121908b3bc01cfd00db30841179df6e6035",
-      "lastSyncedAt": "2026-02-10T14:53:47.977Z"
+      "lastHash": "2f0c0687a7c4a8fae17b89966e5a623431c23f17b0e98b97094b8ab8c2fb497b",
+      "lastSyncedAt": "2026-02-10T14:55:10.112Z",
+      "lastOwner": "style-dev"
+    },
+    {
+      "taskId": "4",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1ltzglMCzk",
+      "contentId": "I_kwDORMOva87pw_Xb",
+      "issueNodeId": "I_kwDORMOva87pw_Xb",
+      "issueNumber": 224,
+      "lastHash": "8e3a642f48d4c8763fa7ab79a6eb210901c7530dbf5c05130d6a603aa21fdff8",
+      "lastSyncedAt": "2026-02-10T14:54:56.264Z",
+      "lastOwner": "controller-dev"
+    },
+    {
+      "taskId": "3",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1ltzglMC0I",
+      "contentId": "I_kwDORMOva87pw_Y8",
+      "issueNodeId": "I_kwDORMOva87pw_Y8",
+      "issueNumber": 225,
+      "lastHash": "ef6f89f7bb47358279068d8d368b7c8a981043afb685e35f2363c4cc2111bb2f",
+      "lastSyncedAt": "2026-02-10T14:54:57.812Z",
+      "lastOwner": "renderer-dev"
     }
   ],
-  "lastSyncAt": "2026-02-10T14:54:40.445Z",
+  "lastSyncAt": "2026-02-10T14:55:27.124Z",
   "summaryIssues": {
     "game-1024": {
       "issueNodeId": "I_kwDORMOva87pw-Cw",
