@@ -33,8 +33,181 @@
     "In Progress": "47fc9ee4",
     "Done": "98236657"
   },
-  "ownerOptions": {},
-  "labels": {},
-  "items": [],
-  "lastSyncAt": "2026-02-10T14:21:16.568Z"
+  "ownerOptions": {
+    "(unassigned)": "d8fd2e21",
+    "planning-team": "b9a307b0",
+    "dev-team": "d22c3e01",
+    "design-team": "4fe2dd2f"
+  },
+  "labels": {
+    "ccteams:game-engine": "LA_kwDORMOva88AAAACXqQbxQ"
+  },
+  "items": [
+    {
+      "taskId": "1",
+      "teamName": "game-engine",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL4hY",
+      "contentId": "I_kwDORMOva87pwRIs",
+      "issueNodeId": "I_kwDORMOva87pwRIs",
+      "issueNumber": 184,
+      "lastHash": "dee5d43029562f67bd35f6d637ec98a6b42d87493fc89039afef322b247b558d",
+      "lastSyncedAt": "2026-02-10T14:21:22.419Z"
+    },
+    {
+      "taskId": "2",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL4lU",
+      "contentId": "I_kwDORMOva87pwRb3",
+      "issueNodeId": "I_kwDORMOva87pwRb3",
+      "issueNumber": 186,
+      "lastHash": "e8942107def3d377b09f9a84aa88974fae5a03ff11205cb86a0ef320d6c664f1",
+      "lastSyncedAt": "2026-02-10T14:21:33.588Z",
+      "lastOwner": "planning-team"
+    },
+    {
+      "taskId": "1",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL4kc",
+      "contentId": "I_kwDORMOva87pwRaz",
+      "issueNodeId": "I_kwDORMOva87pwRaz",
+      "issueNumber": 185,
+      "lastHash": "9e94834b3f87d0f610f2ba60b68210f717c0404ca0f5aedadaa30ddf54afcd15",
+      "lastSyncedAt": "2026-02-10T14:22:02.015Z",
+      "lastOwner": "planning-team"
+    },
+    {
+      "taskId": "7",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL4xk",
+      "contentId": "I_kwDORMOva87pwSaq",
+      "issueNodeId": "I_kwDORMOva87pwSaq",
+      "issueNumber": 187,
+      "lastHash": "b9eccfe0599a672dd614475f0973e18ef3e374845bad27dd4bbc79280f4ec2ed",
+      "lastSyncedAt": "2026-02-10T14:22:16.665Z",
+      "lastOwner": "dev-team"
+    },
+    {
+      "taskId": "4",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL4xg",
+      "contentId": "I_kwDORMOva87pwSat",
+      "issueNodeId": "I_kwDORMOva87pwSat",
+      "issueNumber": 188,
+      "lastHash": "6ede897210478b6cb06683b60e9057bfa31a39bc408f182e8c7090914a580781",
+      "lastSyncedAt": "2026-02-10T14:22:16.997Z",
+      "lastOwner": "design-team"
+    },
+    {
+      "taskId": "3",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL4yA",
+      "contentId": "I_kwDORMOva87pwScs",
+      "issueNodeId": "I_kwDORMOva87pwScs",
+      "issueNumber": 189,
+      "lastHash": "52dde641099bae51d61a86142b7a7bbc2a15ba10cf766a36698e0ed0b93a0741",
+      "lastSyncedAt": "2026-02-10T14:22:17.785Z",
+      "lastOwner": "planning-team"
+    },
+    {
+      "taskId": "9",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL42I",
+      "contentId": "I_kwDORMOva87pwSvs",
+      "issueNodeId": "I_kwDORMOva87pwSvs",
+      "issueNumber": 190,
+      "lastHash": "ae536f2c6cb997662c1953a7e048876dcc76c31914d0d14445d7d3ca56e95670",
+      "lastSyncedAt": "2026-02-10T14:22:30.613Z",
+      "lastOwner": "dev-team"
+    },
+    {
+      "taskId": "10",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL43I",
+      "contentId": "I_kwDORMOva87pwSzF",
+      "issueNodeId": "I_kwDORMOva87pwSzF",
+      "issueNumber": 192,
+      "lastHash": "512c36e38f0dd6277864a28be6d257cb50e545ea3302ea6180f8823c9a52640a",
+      "lastSyncedAt": "2026-02-10T14:22:32.733Z",
+      "lastOwner": "dev-team"
+    },
+    {
+      "taskId": "5",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL424",
+      "contentId": "I_kwDORMOva87pwSyS",
+      "issueNodeId": "I_kwDORMOva87pwSyS",
+      "issueNumber": 191,
+      "lastHash": "11d97379bea958f185e7df0ed299143685fe55a036c8726f4ee48e563e716a6b",
+      "lastSyncedAt": "2026-02-10T14:22:33.009Z",
+      "lastOwner": "design-team"
+    },
+    {
+      "taskId": "6",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL43Y",
+      "contentId": "I_kwDORMOva87pwSz2",
+      "issueNodeId": "I_kwDORMOva87pwSz2",
+      "issueNumber": 193,
+      "lastHash": "fec6a374113a9bdffd1fd7741d5af28a39a129d170a764225832065e00c99498",
+      "lastSyncedAt": "2026-02-10T14:22:35.594Z",
+      "lastOwner": "design-team"
+    },
+    {
+      "taskId": "8",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL49I",
+      "contentId": "I_kwDORMOva87pwTIn",
+      "issueNodeId": "I_kwDORMOva87pwTIn",
+      "issueNumber": 194,
+      "lastHash": "e7d00a020d5e8281b674c8766793b855844524f9200fc670c2e397b4d1abcaa1",
+      "lastSyncedAt": "2026-02-10T14:22:47.940Z",
+      "lastOwner": "dev-team"
+    },
+    {
+      "taskId": "11",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL490",
+      "contentId": "I_kwDORMOva87pwTJ8",
+      "issueNodeId": "I_kwDORMOva87pwTJ8",
+      "issueNumber": 195,
+      "lastHash": "60ee32c1955bb5fb525a7cb2c8aee04ed6df540623ba8e89325582a7b5c2f8e4",
+      "lastSyncedAt": "2026-02-10T14:22:48.846Z",
+      "lastOwner": "dev-team"
+    },
+    {
+      "taskId": "13",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL5B4",
+      "contentId": "I_kwDORMOva87pwTch",
+      "issueNodeId": "I_kwDORMOva87pwTch",
+      "issueNumber": 196,
+      "lastHash": "9d9c00677b9bc28dc2d90f93738c685eccdf3354ecd7edb551f01b10256026da",
+      "lastSyncedAt": "2026-02-10T14:23:02.450Z",
+      "lastOwner": "dev-team"
+    },
+    {
+      "taskId": "12",
+      "teamName": "game-1024",
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL5CE",
+      "contentId": "I_kwDORMOva87pwTcy",
+      "issueNodeId": "I_kwDORMOva87pwTcy",
+      "issueNumber": 197,
+      "lastHash": "9b7ad3b0bae36d036b57178819d2e9d87ced55429f84a4f1b1437a06d8f79132",
+      "lastSyncedAt": "2026-02-10T14:23:03.215Z",
+      "lastOwner": "dev-team"
+    }
+  ],
+  "lastSyncAt": "2026-02-10T14:24:24.353Z",
+  "summaryIssues": {
+    "game-1024": {
+      "issueNodeId": "I_kwDORMOva87pwUHh",
+      "issueNumber": 205,
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL5NI"
+    },
+    "game-engine": {
+      "issueNodeId": "I_kwDORMOva87pwUX6",
+      "issueNumber": 208,
+      "githubItemId": "PVTI_lAHODFNjSs4BO1YPzglL5Pw"
+    }
+  }
 }

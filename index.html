@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1024 Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="game-container">
+    <div class="header">
+      <h1 class="title">1024</h1>
+      <div class="score-box">
+        <span class="label">Score</span>
+        <span class="value score-value">0</span>
+      </div>
+    </div>
+    <button class="new-game-btn">New Game</button>
+    <div class="board">
+      <div class="grid-cells">
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      </div>
+      <div class="tile-container"></div>
+    </div>
+    <div class="controls-info">
+      Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move tiles.<br>
+      On mobile, <strong>swipe</strong> to move.
+    </div>
+  </div>
+  <script src="js/engine.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/controller.js"></script>
+</body>
+</html>
